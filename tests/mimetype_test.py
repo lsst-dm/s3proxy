@@ -35,7 +35,9 @@ def test_guess_object_mimetype_votable() -> None:
 def test_guess_object_mimetype_unknown() -> None:
     """Unrecognized keys remain unknown."""
     assert guess_object_mimetype("bucket/key") is None
-    assert guess_object_mimetype("data.parquet") is None
+    # Use a made-up suffix: real ones like .parquet depend on the host's
+    # /etc/mime.types, which differs between CI runners and the image.
+    assert guess_object_mimetype("data.s3proxy-unknown") is None
 
 
 def test_guess_object_mimetype_uses_config() -> None:
